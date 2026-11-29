@@ -206,3 +206,40 @@ async function runTest() {
 $('startBtn').addEventListener('click', runTest);
 $('clearBtn').addEventListener('click', () => { saveHistory([]); renderHistory(); });
 renderHistory();
+
+// ---- Installable app (PWA) ----
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(console.error));
+}
+
+(() => {
+  const box = $('installBox');
+  const btn = $('installBtn');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) return;
+
+  let deferred = null;
+  // Android / Chrome / Edge: native install prompt
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferred = e;
+    box.hidden = false;
+  });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice;
+    deferred = null;
+    box.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { box.hidden = true; });
+
+  // iPhone / iPad Safari: no prompt API, so show instructions instead
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) {
+    $('installText').textContent = 'To install: tap Share, then "Add to Home Screen"';
+    btn.hidden = true;
+    box.hidden = false;
+  }
+})();

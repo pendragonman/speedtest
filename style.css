@@ -85,3 +85,21 @@ tr.empty td { text-align: center; color: var(--muted); }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .value { font-size: 44px; }
 }
+
+/* Install prompt */
+.install {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 14px; margin: -8px 0 20px; font-size: 14px;
+}
+.install[hidden] { display: none; }
+.install-btn {
+  flex-shrink: 0; border: 0; border-radius: 999px; padding: 8px 16px;
+  background: var(--accent); color: #fff; font-weight: 600; cursor: pointer;
+}
+.install-btn[hidden] { display: none; }
+
+/* Respect notches / home indicator when running as an installed app */
+@media (display-mode: standalone) {
+  .app { padding-top: calc(32px + env(safe-area-inset-top)); padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+}

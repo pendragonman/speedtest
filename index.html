@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Speed Test</title>
   <meta name="description" content="Measure your internet download speed, upload speed, ping and jitter right in the browser.">
+  <meta name="theme-color" content="#3b6cf6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SpeedTest">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,6 +35,11 @@
     </section>
 
     <button id="startBtn" class="start">Start test</button>
+
+    <div id="installBox" class="install" hidden>
+      <span id="installText">Install SpeedTest on your device</span>
+      <button id="installBtn" class="install-btn">Install</button>
+    </div>
 
     <section class="stats">
       <div class="stat"><span class="label">Ping</span><span id="ping" class="num">–</span><span class="u">ms</span></div>

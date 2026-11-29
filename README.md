@@ -12,6 +12,14 @@ The first second of each phase is a warm-up and doesn't count toward the average
 
 Measurements go against Cloudflare's public speed test endpoints (`speed.cloudflare.com/__down` and `/__up`). These support CORS, so the app works as a static site.
 
+## Install on your phone
+
+It's a Progressive Web App, so it installs from the browser without an app store:
+- **Android (Chrome):** open the site and tap **Install** in the app, or ⋮ menu → **Install app**.
+- **iPhone (Safari):** open the site, tap **Share** → **Add to Home Screen**.
+
+It opens full-screen with its own icon. The interface works offline, but a speed test needs a connection.
+
 ## Run locally
 
 ```bash
