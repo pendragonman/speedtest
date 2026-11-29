@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speed Test</title>
+  <meta name="description" content="Measure your internet download speed, upload speed, ping and jitter right in the browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Speed<span>Test</span></h1>
+      <p class="sub">Download, upload, ping &amp; jitter, measured in your browser</p>
+    </header>
+
+    <section class="gauge-wrap" aria-live="polite">
+      <svg class="gauge" viewBox="0 0 200 130" role="img" aria-label="Speed gauge">
+        <path class="track" d="M20 110 A80 80 0 0 1 180 110" />
+        <path id="gaugeFill" class="fill" d="M20 110 A80 80 0 0 1 180 110" />
+      </svg>
+      <div class="readout">
+        <div id="speedValue" class="value">0.0</div>
+        <div class="unit">Mbps</div>
+        <div id="phase" class="phase">Ready</div>
+      </div>
+    </section>
+
+    <button id="startBtn" class="start">Start test</button>
+
+    <section class="stats">
+      <div class="stat"><span class="label">Ping</span><span id="ping" class="num">–</span><span class="u">ms</span></div>
+      <div class="stat"><span class="label">Jitter</span><span id="jitter" class="num">–</span><span class="u">ms</span></div>
+      <div class="stat"><span class="label">Download</span><span id="download" class="num">–</span><span class="u">Mbps</span></div>
+      <div class="stat"><span class="label">Upload</span><span id="upload" class="num">–</span><span class="u">Mbps</span></div>
+    </section>
+
+    <section class="history">
+      <div class="history-head">
+        <h2>History</h2>
+        <button id="clearBtn" class="link">Clear</button>
+      </div>
+      <table>
+        <thead><tr><th>Time</th><th>Ping</th><th>Down</th><th>Up</th></tr></thead>
+        <tbody id="historyBody"><tr class="empty"><td colspan="4">No tests yet</td></tr></tbody>
+      </table>
+    </section>
+
+    <footer class="foot">Test server: <a href="https://speed.cloudflare.com" target="_blank" rel="noopener">Cloudflare edge</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
